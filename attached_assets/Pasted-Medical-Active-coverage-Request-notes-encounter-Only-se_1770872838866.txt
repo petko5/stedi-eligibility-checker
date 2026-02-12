@@ -1,0 +1,542 @@
+Medical - Active coverage
+Request notes:
+
+encounter: Only service type code 30 is supported.
+provider: You can use any organization name and any NPI, as long as it passes check digit validation. To generate a dummy NPI, you can use this free tool.
+subscriber: You must use the exact values in the test request. Other birth dates, first names, last names, member IDs, and Social Security Numbers return errors.
+Dependent
+Each of these examples represent an eligibility check for a dependent. An individual qualifies as a dependent for eligibility checks when they are listed as a dependent on the subscriber's insurance plan AND the payer cannot uniquely identify them through information outside the subscriber's policy.
+
+These example requests follow best practices for structuring eligibility checks. Specifically, all requests include the dependent's information, including their date of birth, in the dependents array. Some payers may allow different structures, such as sending the dependent's information in the subscriber object with the subscriber's member ID. However, we recommend following the guidance outlined in the Real-Time Eligibility Check endpoint documentation for the most reliable results across all payers.
+
+The way dependent information is included in the response varies by payer. Some contain the dependent's information in the subscriber object. Some include the actual subscriber's information in the subscriber object and the dependent's information in the dependents array.
+
+Aetna
+
+In this example, the dependent Jordan is the subscriber John's child. Jordan's information is returned in the dependents array in the response.
+
+Aetna - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "60054",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "memberId": "AETNA9wcSu"
+    },
+    "dependents": [
+        {
+            "firstName": "Jordan",
+            "lastName": "Doe",
+            "dateOfBirth": "20010714"
+        }
+    ],
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+Anthem Blue Cross Blue Shield of CA
+
+In this example, the dependent John is the subscriber Jane's spouse. John's information is returned in the dependents array in the response.
+
+Anthem BCBSCA - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "040",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "memberId": "CGMBCBSCA123"
+    },
+    "dependents": [
+        {
+            "firstName": "John",
+            "lastName": "Doe",
+            "dateOfBirth": "19750101"
+        }
+    ],
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+Blue Cross and Blue Shield of Texas
+
+In this example, the dependent Jane is the subscriber John's child. Jane's information is returned in the dependents array in the response.
+
+BCBSTX - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "G84980",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "memberId": "A2CBCBSTX123"
+    },
+    "dependents": [
+        {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "dateOfBirth": "20150101"
+        }
+    ],
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+Cigna
+
+In this example, the dependent Jordan is the subscriber's child. In the response, Jordan is returned in the subscriber object with no dependents array, even though they are a dependent.
+
+Cigna - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "62308",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "memberId": "CIGNAJTUxNm"
+    },
+    "dependents": [
+        {
+            "firstName": "Jordan",
+            "lastName": "Doe",
+            "dateOfBirth": "20150920"
+        }
+    ],
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+Oscar Health
+
+In this example, the dependent Jane is the subscriber John's child. Jane's information is returned in the dependents array in the response.
+
+Oscar Health - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "OSCAR",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "memberId": "OSCAR123456"
+    },
+    "dependents": [
+        {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "dateOfBirth": "20010101"
+        }
+    ],
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+UnitedHealthcare
+
+In this example, the dependent Jane is the subscriber John's spouse. Jane's information is returned in the dependents array in the response.
+
+UnitedHealthcare - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "87726",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "memberId": "UHC202649"
+    },
+    "dependents": [
+        {
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "dateOfBirth": "19521121"
+        }
+    ],
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+Subscriber only
+The following examples request benefits information for the subscriber only. The subscriber's information is sent in the subscriber object in the request. The payer's response contains the subscriber's information in the subscriber object and doesn't include any dependent information.
+
+Aetna
+
+Aetna - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "60054",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "dateOfBirth": "20040404",
+        "memberId": "AETNA12345"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+Ambetter
+
+Ambetter - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "68069",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "dateOfBirth": "19940404",
+        "memberId": "AMBETTER123"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+Cigna
+
+CIGNA - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "controlNumber":"123456789",
+    "tradingPartnerServiceId": "62308",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "James",
+        "lastName": "Jones",
+        "dateOfBirth": "19910202",
+        "memberId": "23456789100"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+CIGNA - Mock request 2
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "62308",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Rolando",
+        "lastName": "Arrojo",
+        "dateOfBirth": "19710102",
+        "memberId": "5643296"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+CIGNA - Mock request 3
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "62308",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Rod",
+        "lastName": "Beck",
+        "dateOfBirth": "19720203",
+        "memberId": "R5TJR4HR4H"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+CIGNA - Mock request 4
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "62308",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "David",
+        "lastName": "Cone",
+        "dateOfBirth": "19730304",
+        "memberId": "5642296"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+CIGNA - Mock request 5
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "62308",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Frank",
+        "lastName": "Castillo",
+        "dateOfBirth": "19750405",
+        "memberId": "FTRJRG3254"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+CIGNA - Mock request 6
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "62308",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Casey",
+        "lastName": "Fossum",
+        "dateOfBirth": "19760506",
+        "memberId": "5641296"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+CIGNA - Mock request 7
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "62308",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Rich",
+        "lastName": "Garces",
+        "dateOfBirth": "19770607",
+        "memberId": "DHW5445"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+Humana
+
+Humana - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "61101",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "dateOfBirth": "19750505",
+        "memberId": "HUMANA123"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+Kaiser Permanente Northern California
+
+Kaiser Permanente - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "KSRCN",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "dateOfBirth": "20020202",
+        "memberId": "KAISER123456"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+National Centers for Medicare & Medicaid Services (CMS)
+
+CMS - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "CMS",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "dateOfBirth": "19550505",
+        "memberId": "CMS12345678"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+UnitedHealthcare
+
+UHC - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "87726",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "dateOfBirth": "19710101",
+        "memberId": "UHC123456"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
+MBI lookup for CMS checks
+You must include the patient's Medicare Beneficiary Identifier (MBI) in every eligibility check you submit to the Centers for Medicare and Medicaid Services (Payer ID: CMS). When patients don’t know their MBI, you can use Stedi’s eligibility APIs to perform an MBI lookup.
+
+This mock request is for an MBI lookup with the patient's Social Security Number (SSN), but you can also perform an MBI lookup without an SSN. Visit MBI lookup for more information.
+
+MBI lookup mock request
+Medical - Inactive coverage
+The following example requests benefits information for the subscriber.
+
+UnitedHealthcare
+
+UHC - Mock request 1
+
+curl --request POST \
+  --url 'https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3' \
+  --header 'Authorization: Key {test_api_key}' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "tradingPartnerServiceId": "87726",
+    "provider": {
+        "organizationName": "Provider Name",
+        "npi": "1999999984"
+    },
+    "subscriber": {
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "dateOfBirth": "19710101",
+        "memberId": "UHCINACTIVE"
+    },
+    "encounter": {
+        "serviceTypeCodes": ["30"]
+    }
+}'
