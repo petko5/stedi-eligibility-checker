@@ -1,0 +1,1288 @@
+Use this as example code for request:
+
+import requests
+url = "https://healthcare.us.stedi.com/2024-04-01/change/medicalnetwork/eligibility/v3"
+body = {
+  "encounter": {
+    "serviceTypeCodes": [
+      "MH"
+    ]
+  },
+  "externalPatientId": "UAA111222333",
+  "provider": {
+    "npi": "1999999984",
+    "organizationName": "ACME Health Services"
+  },
+  "subscriber": {
+    "dateOfBirth": "19000101",
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "memberId": "123456789"
+  },
+  "tradingPartnerServiceId": "AHS"
+}
+response = requests.request("POST", url, json = body, headers = {
+  "Authorization": "<api_key>",
+  "Content-Type": "application/json"
+})
+print(response.text)
+
+
+Use this as example code for request:
+{
+  "benefitsInformation": [
+    {
+      "additionalInformation": [
+        {
+          "description": "Complete Care Management"
+        }
+      ],
+      "code": "1",
+      "name": "Active Coverage",
+      "planCoverage": "Open Access Plus",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        },
+        {
+          "description": "Coinsurance does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Copay does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Deductible does apply to member's out-of-pocket maximum"
+        }
+      ],
+      "benefitAmount": "6000",
+      "code": "G",
+      "coverageLevel": "Family",
+      "coverageLevelCode": "FAM",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Out of Pocket (Stop Loss)",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Calendar Year",
+      "timeQualifierCode": "23"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "benefitAmount": "500",
+      "code": "C",
+      "coverageLevel": "Family",
+      "coverageLevelCode": "FAM",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Calendar Year",
+      "timeQualifierCode": "23"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        },
+        {
+          "description": "Copay does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Coinsurance does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Deductible does apply to member's out-of-pocket maximum"
+        }
+      ],
+      "benefitAmount": "3000",
+      "code": "G",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Out of Pocket (Stop Loss)",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Calendar Year",
+      "timeQualifierCode": "23"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "benefitAmount": "250",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Calendar Year",
+      "timeQualifierCode": "23"
+    },
+    {
+      "benefitAmount": "15000",
+      "code": "C",
+      "coverageLevel": "Family",
+      "coverageLevelCode": "FAM",
+      "inPlanNetworkIndicator": "No",
+      "inPlanNetworkIndicatorCode": "N",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Calendar Year",
+      "timeQualifierCode": "23"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Coinsurance does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Deductible does apply to member's out-of-pocket maximum"
+        }
+      ],
+      "benefitAmount": "30000",
+      "code": "G",
+      "coverageLevel": "Family",
+      "coverageLevelCode": "FAM",
+      "inPlanNetworkIndicator": "No",
+      "inPlanNetworkIndicatorCode": "N",
+      "name": "Out of Pocket (Stop Loss)",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Calendar Year",
+      "timeQualifierCode": "23"
+    },
+    {
+      "benefitPercent": "0.1",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ]
+    },
+    {
+      "benefitAmount": "7500",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "No",
+      "inPlanNetworkIndicatorCode": "N",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Calendar Year",
+      "timeQualifierCode": "23"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Deductible does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Coinsurance does apply to member's out-of-pocket maximum"
+        }
+      ],
+      "benefitAmount": "15000",
+      "code": "G",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "No",
+      "inPlanNetworkIndicatorCode": "N",
+      "name": "Out of Pocket (Stop Loss)",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Calendar Year",
+      "timeQualifierCode": "23"
+    },
+    {
+      "benefitPercent": "0.5",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "No",
+      "inPlanNetworkIndicatorCode": "N",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ]
+    },
+    {
+      "code": "1",
+      "inPlanNetworkIndicator": "Not Applicable",
+      "inPlanNetworkIndicatorCode": "W",
+      "name": "Active Coverage",
+      "serviceTypeCodes": [
+        "A7",
+        "BC",
+        "A8",
+        "A4",
+        "A5",
+        "A6",
+        "7",
+        "4",
+        "BB",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric - Inpatient",
+        "Day Care (Psychiatric)",
+        "Psychiatric - Outpatient",
+        "Psychiatric",
+        "Psychiatric - Room and Board",
+        "Psychotherapy",
+        "Anesthesia",
+        "Diagnostic X-Ray",
+        "Partial Hospitalization (Psychiatric)",
+        "Social Work"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitAmount": "0",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Outpatient Hospital",
+        "industryCode": "22"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Outpatient Hospital",
+          "industryCode": "22"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "BC",
+        "A4",
+        "A6",
+        "4",
+        "22"
+      ],
+      "serviceTypes": [
+        "Day Care (Psychiatric)",
+        "Psychiatric",
+        "Psychotherapy",
+        "Diagnostic X-Ray",
+        "Social Work"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitAmount": "0",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "A8"
+      ],
+      "serviceTypes": [
+        "Psychiatric - Outpatient"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitAmount": "0",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Office",
+        "industryCode": "11"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Office",
+          "industryCode": "11"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "4",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Diagnostic X-Ray",
+        "Social Work"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitAmount": "0",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Telehealth Provided Other than in Patient’s Home",
+        "industryCode": "02"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Telehealth Provided Other than in Patient’s Home",
+          "industryCode": "02"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Social Work"
+      ]
+    },
+    {
+      "authOrCertIndicator": "N",
+      "benefitAmount": "20",
+      "code": "B",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Office",
+        "industryCode": "11"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Office",
+          "industryCode": "11"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Payment",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Social Work"
+      ],
+      "timeQualifier": "Visit",
+      "timeQualifierCode": "27"
+    },
+    {
+      "authOrCertIndicator": "N",
+      "benefitPercent": "0",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Office",
+        "industryCode": "11"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Office",
+          "industryCode": "11"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "4",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Diagnostic X-Ray",
+        "Social Work"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Included For Specific Services"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitAmount": "20",
+      "code": "B",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Telehealth Provided Other than in Patient’s Home",
+        "industryCode": "02"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Telehealth Provided Other than in Patient’s Home",
+          "industryCode": "02"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Payment",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Social Work"
+      ],
+      "timeQualifier": "Visit",
+      "timeQualifierCode": "27"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Included For Specific Services"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitPercent": "0",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Telehealth Provided Other than in Patient’s Home",
+        "industryCode": "02"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Telehealth Provided Other than in Patient’s Home",
+          "industryCode": "02"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Social Work"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Services rendered thru Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitPercent": "0",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Telehealth Provided Other than in Patient’s Home",
+        "industryCode": "02"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Telehealth Provided Other than in Patient’s Home",
+          "industryCode": "02"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Social Work"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Services rendered thru Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitPercent": "0",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Office",
+        "industryCode": "11"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Office",
+          "industryCode": "11"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "4",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Diagnostic X-Ray",
+        "Social Work"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Services rendered thru Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitAmount": "20",
+      "code": "B",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Telehealth Provided Other than in Patient’s Home",
+        "industryCode": "02"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Telehealth Provided Other than in Patient’s Home",
+          "industryCode": "02"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Payment",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Social Work"
+      ],
+      "timeQualifier": "Visit",
+      "timeQualifierCode": "27"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Services rendered thru Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitAmount": "20",
+      "code": "B",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Office",
+        "industryCode": "11"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Office",
+          "industryCode": "11"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Payment",
+      "serviceTypeCodes": [
+        "A4",
+        "A6",
+        "22"
+      ],
+      "serviceTypes": [
+        "Psychiatric",
+        "Psychotherapy",
+        "Social Work"
+      ],
+      "timeQualifier": "Visit",
+      "timeQualifierCode": "27"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Services rendered thru Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "Y",
+      "benefitPercent": "0",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Office",
+        "industryCode": "11"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Office",
+          "industryCode": "11"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "7"
+      ],
+      "serviceTypes": [
+        "Anesthesia"
+      ]
+    },
+    {
+      "authOrCertIndicator": "Y",
+      "code": "CB",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Coverage Basis",
+      "serviceTypeCodes": [
+        "7",
+        "BB"
+      ],
+      "serviceTypes": [
+        "Anesthesia",
+        "Partial Hospitalization (Psychiatric)"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "Y",
+      "benefitAmount": "0",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Office",
+        "industryCode": "11"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Office",
+          "industryCode": "11"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "7"
+      ],
+      "serviceTypes": [
+        "Anesthesia"
+      ]
+    },
+    {
+      "authOrCertIndicator": "Y",
+      "benefitPercent": "0",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Office",
+        "industryCode": "11"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Office",
+          "industryCode": "11"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "7"
+      ],
+      "serviceTypes": [
+        "Anesthesia"
+      ]
+    },
+    {
+      "authOrCertIndicator": "N",
+      "benefitPercent": "0",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Outpatient Hospital",
+        "industryCode": "22"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Outpatient Hospital",
+          "industryCode": "22"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "4"
+      ],
+      "serviceTypes": [
+        "Diagnostic X-Ray"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Services rendered thru Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "N",
+      "benefitPercent": "0",
+      "code": "A",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "eligibilityAdditionalInformation": {
+        "codeListQualifier": "Mutually Defined",
+        "codeListQualifierCode": "ZZ",
+        "industry": "Outpatient Hospital",
+        "industryCode": "22"
+      },
+      "eligibilityAdditionalInformationList": [
+        {
+          "codeListQualifier": "Mutually Defined",
+          "codeListQualifierCode": "ZZ",
+          "industry": "Outpatient Hospital",
+          "industryCode": "22"
+        }
+      ],
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Co-Insurance",
+      "serviceTypeCodes": [
+        "4"
+      ],
+      "serviceTypes": [
+        "Diagnostic X-Ray"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "authOrCertIndicator": "Y",
+      "benefitAmount": "0",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "BB"
+      ],
+      "serviceTypes": [
+        "Partial Hospitalization (Psychiatric)"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": " Provider is out of network based on NPI ID provided in request."
+        }
+      ],
+      "code": "1",
+      "name": "Active Coverage",
+      "serviceTypeCodes": [
+        "MH"
+      ],
+      "serviceTypes": [
+        "Mental Health"
+      ]
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        },
+        {
+          "description": "Coinsurance does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Copay does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Deductible does apply to member's out-of-pocket maximum"
+        }
+      ],
+      "benefitAmount": "5760",
+      "code": "G",
+      "coverageLevel": "Family",
+      "coverageLevelCode": "FAM",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Out of Pocket (Stop Loss)",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Remaining",
+      "timeQualifierCode": "29"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "benefitAmount": "500",
+      "code": "C",
+      "coverageLevel": "Family",
+      "coverageLevelCode": "FAM",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Remaining",
+      "timeQualifierCode": "29"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        },
+        {
+          "description": "Copay does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Coinsurance does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Deductible does apply to member's out-of-pocket maximum"
+        }
+      ],
+      "benefitAmount": "2760",
+      "code": "G",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Out of Pocket (Stop Loss)",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Remaining",
+      "timeQualifierCode": "29"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Includes services provided by Client Specific Network"
+        }
+      ],
+      "benefitAmount": "250",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "Yes",
+      "inPlanNetworkIndicatorCode": "Y",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Remaining",
+      "timeQualifierCode": "29"
+    },
+    {
+      "benefitAmount": "15000",
+      "code": "C",
+      "coverageLevel": "Family",
+      "coverageLevelCode": "FAM",
+      "inPlanNetworkIndicator": "No",
+      "inPlanNetworkIndicatorCode": "N",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Remaining",
+      "timeQualifierCode": "29"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Coinsurance does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Deductible does apply to member's out-of-pocket maximum"
+        }
+      ],
+      "benefitAmount": "30000",
+      "code": "G",
+      "coverageLevel": "Family",
+      "coverageLevelCode": "FAM",
+      "inPlanNetworkIndicator": "No",
+      "inPlanNetworkIndicatorCode": "N",
+      "name": "Out of Pocket (Stop Loss)",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Remaining",
+      "timeQualifierCode": "29"
+    },
+    {
+      "benefitAmount": "7500",
+      "code": "C",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "No",
+      "inPlanNetworkIndicatorCode": "N",
+      "name": "Deductible",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Remaining",
+      "timeQualifierCode": "29"
+    },
+    {
+      "additionalInformation": [
+        {
+          "description": "Deductible does apply to member's out-of-pocket maximum"
+        },
+        {
+          "description": "Coinsurance does apply to member's out-of-pocket maximum"
+        }
+      ],
+      "benefitAmount": "15000",
+      "code": "G",
+      "coverageLevel": "Individual",
+      "coverageLevelCode": "IND",
+      "inPlanNetworkIndicator": "No",
+      "inPlanNetworkIndicatorCode": "N",
+      "name": "Out of Pocket (Stop Loss)",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "serviceTypes": [
+        "Health Benefit Plan Coverage"
+      ],
+      "timeQualifier": "Remaining",
+      "timeQualifierCode": "29"
+    }
+  ],
+  "controlNumber": "214976898",
+  "eligibilitySearchId": "01922a35-a177-7171-b868-cd4974dd54df",
+  "errors": [],
+  "id": "ec_550e8400-e29b-41d4-a716-446655440000",
+  "meta": {
+    "applicationMode": "production",
+    "outboundTraceId": "01J2VZA127GH93JT74HJU",
+    "senderId": "030240928",
+    "submitterId": "117151744",
+    "traceId": "01J2VZA127GH93JT74HJU"
+  },
+  "payer": {
+    "contactInformation": {
+      "contacts": [
+        {
+          "communicationMode": "Telephone",
+          "communicationNumber": "1234567890"
+        },
+        {
+          "communicationMode": "Uniform Resource Locator (URL)",
+          "communicationNumber": "website.company.com"
+        }
+      ]
+    },
+    "entityIdentifier": "Payer",
+    "entityType": "Non-Person Entity",
+    "federalTaxpayersIdNumber": "123412345",
+    "name": "ABCDE"
+  },
+  "planDateInformation": {
+    "eligibilityBegin": "20220102",
+    "planBegin": "20240101",
+    "planEnd": "20241231"
+  },
+  "planInformation": {
+    "groupDescription": "ABCDE",
+    "groupNumber": "12341234",
+    "priorIdNumber": "1234567890"
+  },
+  "planStatus": [
+    {
+      "planDetails": "Open Access Plus",
+      "serviceTypeCodes": [
+        "30"
+      ],
+      "status": "Active Coverage",
+      "statusCode": "1"
+    },
+    {
+      "serviceTypeCodes": [
+        "A7",
+        "BC",
+        "A8",
+        "A4",
+        "A5",
+        "A6",
+        "7",
+        "4",
+        "BB",
+        "22"
+      ],
+      "status": "Active Coverage",
+      "statusCode": "1"
+    },
+    {
+      "serviceTypeCodes": [
+        "MH"
+      ],
+      "status": "Active Coverage",
+      "statusCode": "1"
+    }
+  ],
+  "provider": {
+    "entityIdentifier": "Provider",
+    "entityType": "Non-Person Entity",
+    "npi": "1999999984",
+    "providerName": "ACME HEALTH SERVICES"
+  },
+  "reassociationKey": "123456789",
+  "subscriber": {
+    "address": {
+      "address1": "1234 FIRST ST",
+      "city": "NEW YORK",
+      "postalCode": "123451111",
+      "state": "WV"
+    },
+    "dateOfBirth": "19000101",
+    "entityIdentifier": "Insured or Subscriber",
+    "entityType": "Person",
+    "firstName": "JANE",
+    "gender": "F",
+    "groupNumber": "123456789",
+    "lastName": "DOE",
+    "memberId": "123456789",
+    "middleName": "A"
+  },
+  "tradingPartnerServiceId": "123456789",
+  "x12": "ISA*00*          *00*          *ZZ*STEDI          *01*117151744      *111111*1234*^*00501*123456782*0*P*>~GS*HB*STEDI*117151744*20240326*111000*1*X*005010X279A1~ST*271*1001*005010X279A1~BHT*0022*11*01J2VZA127GH93JT74HJU*20240326*1514~HL*1**20*1~NM1*PR*2*ABCDE*****FI*111000123~PER*IC**TE*123456789*UR*website.company.com~HL*2*1*21*1~NM1*1P*2*ACME HEALTH SERVICES*****XX*1999999984~HL*3*2*22*0~NM1*IL*1*DOE*JANE*A***MI*123456789~REF*6P*123456789*ABCDE~REF*Q4*123456789~N3*1234 FIRST ST~N4*NEW YORK*WV*123451111~DMG*D8*19000101*F~INS*Y*18*001*25~DTP*356*D8*20220102~DTP*346*D8*20240101~DTP*347*D8*20241231~EB*1**30**Open Access Plus~MSG*Complete Care Management~EB*G*FAM*30***23*6000.00*****Y~MSG*Includes services provided by Client Specific Network~MSG*Coinsurance does apply to member's out-of-pocket maximum~MSG*Copay does apply to member's out-of-pocket maximum~MSG*Deductible does apply to member's out-of-pocket maximum~EB*C*FAM*30***23*500.00*****Y~MSG*Includes services provided by Client Specific Network~EB*G*IND*30***23*3000.00*****Y~MSG*Includes services provided by Client Specific Network~MSG*Copay does apply to member's out-of-pocket maximum~MSG*Coinsurance does apply to member's out-of-pocket maximum~MSG*Deductible does apply to member's out-of-pocket maximum~EB*C*IND*30***23*250.00*****Y~MSG*Includes services provided by Client Specific Network~EB*C*FAM*30***23*15000.00*****N~EB*G*FAM*30***23*30000.00*****N~MSG*Coinsurance does apply to member's out-of-pocket maximum~MSG*Deductible does apply to member's out-of-pocket maximum~EB*A*IND*30*****.10****Y~EB*C*IND*30***23*7500.00*****N~EB*G*IND*30***23*15000.00*****N~MSG*Deductible does apply to member's out-of-pocket maximum~MSG*Coinsurance does apply to member's out-of-pocket maximum~EB*A*IND*30*****.50****N~EB*1**A7^BC^A8^A4^A5^A6^7^4^BB^22*********W~EB*C*IND*BC^A4^A6^4^22****0.00****N*Y~MSG*Includes services provided by Client Specific Network~III*ZZ*22~EB*C*IND*A8****0.00****N*Y~MSG*Includes services provided by Client Specific Network~EB*C*IND*A4^A6^4^22****0.00****N*Y~MSG*Includes services provided by Client Specific Network~III*ZZ*11~EB*C*IND*A4^A6^22****0.00****N*Y~MSG*Includes services provided by Client Specific Network~III*ZZ*02~EB*B*IND*A4^A6^22***27*20.00****N*Y~III*ZZ*11~EB*A*IND*A4^A6^4^22*****.00***N*Y~III*ZZ*11~EB*B*IND*A4^A6^22***27*20.00****N*Y~MSG*Included For Specific Services~III*ZZ*02~EB*A*IND*A4^A6^22*****.00***N*Y~MSG*Included For Specific Services~III*ZZ*02~EB*A*IND*A4^A6^22*****.00***N*Y~MSG*Services rendered thru Client Specific Network~III*ZZ*02~EB*A*IND*A4^A6^4^22*****.00***N*Y~MSG*Services rendered thru Client Specific Network~III*ZZ*11~EB*B*IND*A4^A6^22***27*20.00****N*Y~MSG*Services rendered thru Client Specific Network~III*ZZ*02~EB*B*IND*A4^A6^22***27*20.00****N*Y~MSG*Services rendered thru Client Specific Network~III*ZZ*11~EB*A*IND*7*****.00***Y*Y~MSG*Services rendered thru Client Specific Network~III*ZZ*11~EB*CB**7^BB********Y*Y~EB*C*IND*7****0.00****Y*Y~MSG*Includes services provided by Client Specific Network~III*ZZ*11~EB*A*IND*7*****.00***Y*Y~III*ZZ*11~EB*A*IND*4*****.00***N*Y~III*ZZ*22~EB*A*IND*4*****.00***N*Y~MSG*Services rendered thru Client Specific Network~III*ZZ*22~EB*C*IND*BB****0.00****Y*Y~MSG*Includes services provided by Client Specific Network~EB*1**MH~MSG* Provider is out of network based on NPI ID provided in request.~EB*G*FAM*30***29*5760.00*****Y~MSG*Includes services provided by Client Specific Network~MSG*Coinsurance does apply to member's out-of-pocket maximum~MSG*Copay does apply to member's out-of-pocket maximum~MSG*Deductible does apply to member's out-of-pocket maximum~EB*C*FAM*30***29*500.00*****Y~MSG*Includes services provided by Client Specific Network~EB*G*IND*30***29*2760.00*****Y~MSG*Includes services provided by Client Specific Network~MSG*Copay does apply to member's out-of-pocket maximum~MSG*Coinsurance does apply to member's out-of-pocket maximum~MSG*Deductible does apply to member's out-of-pocket maximum~EB*C*IND*30***29*250.00*****Y~MSG*Includes services provided by Client Specific Network~EB*C*FAM*30***29*15000.00*****N~EB*G*FAM*30***29*30000.00*****N~MSG*Coinsurance does apply to member's out-of-pocket maximum~MSG*Deductible does apply to member's out-of-pocket maximum~EB*C*IND*30***29*7500.00*****N~EB*G*IND*30***29*15000.00*****N~MSG*Deductible does apply to member's out-of-pocket maximum~MSG*Coinsurance does apply to member's out-of-pocket maximum~SE*119*1001~GE*1*1~IEA*1*123456782~"
+}
+
+
+
+Based on the documentation in https://www.stedi.com/docs/healthcare/api-reference/post-healthcare-eligibility
+create a web application where I can supply:
+
+memberId, dateOfBirth, firstName, and lastName to check for healthcare eligibility.
+
+Create a UI that shows the fields and responses both in code and visually in a mini dashboard ; on the side have a toggle to disable the code view.
+
+As a minimum in the response view (i.e. not actual code view) include:
+1.code
+2.coverageLevelCode
+3.serviceTypeCodes
+Use description per below as part of description of the response
+STCs as per: https://www.stedi.com/docs/healthcare/api-reference/post-healthcare-eligibility#response
+4.either benefitAmount or benefitPercent. you must have the capability to show both on the response dashboard
+
+Testing
+Ensure that for all the mock examples given in https://www.stedi.com/docs/healthcare/api-reference/mock-requests-eligibility-checks
+the dashboard and code visibility give an output.
+
+
+
+
