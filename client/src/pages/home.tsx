@@ -66,7 +66,35 @@ import {
   DollarSign,
   Percent,
   Settings2,
+  FlaskConical,
 } from "lucide-react";
+
+interface MockPreset {
+  label: string;
+  payer: string;
+  firstName: string;
+  lastName: string;
+  memberId: string;
+  dateOfBirth: string;
+  tradingPartnerServiceId: string;
+}
+
+const MOCK_PRESETS: MockPreset[] = [
+  { label: "Aetna - Subscriber", payer: "Aetna", firstName: "Jane", lastName: "Doe", memberId: "AETNA12345", dateOfBirth: "20040404", tradingPartnerServiceId: "60054" },
+  { label: "Ambetter - Subscriber", payer: "Ambetter", firstName: "John", lastName: "Doe", memberId: "AMBETTER123", dateOfBirth: "19940404", tradingPartnerServiceId: "68069" },
+  { label: "Cigna - Mock 1", payer: "Cigna", firstName: "James", lastName: "Jones", memberId: "23456789100", dateOfBirth: "19910202", tradingPartnerServiceId: "62308" },
+  { label: "Cigna - Mock 2", payer: "Cigna", firstName: "Rolando", lastName: "Arrojo", memberId: "5643296", dateOfBirth: "19710102", tradingPartnerServiceId: "62308" },
+  { label: "Cigna - Mock 3", payer: "Cigna", firstName: "Rod", lastName: "Beck", memberId: "R5TJR4HR4H", dateOfBirth: "19720203", tradingPartnerServiceId: "62308" },
+  { label: "Cigna - Mock 4", payer: "Cigna", firstName: "David", lastName: "Cone", memberId: "5642296", dateOfBirth: "19730304", tradingPartnerServiceId: "62308" },
+  { label: "Cigna - Mock 5", payer: "Cigna", firstName: "Frank", lastName: "Castillo", memberId: "FTRJRG3254", dateOfBirth: "19750405", tradingPartnerServiceId: "62308" },
+  { label: "Cigna - Mock 6", payer: "Cigna", firstName: "Casey", lastName: "Fossum", memberId: "5641296", dateOfBirth: "19760506", tradingPartnerServiceId: "62308" },
+  { label: "Cigna - Mock 7", payer: "Cigna", firstName: "Rich", lastName: "Garces", memberId: "DHW5445", dateOfBirth: "19770607", tradingPartnerServiceId: "62308" },
+  { label: "Humana - Subscriber", payer: "Humana", firstName: "Jane", lastName: "Doe", memberId: "HUMANA123", dateOfBirth: "19750505", tradingPartnerServiceId: "61101" },
+  { label: "Kaiser Permanente - Subscriber", payer: "Kaiser", firstName: "Jane", lastName: "Doe", memberId: "KAISER123456", dateOfBirth: "20020202", tradingPartnerServiceId: "KSRCN" },
+  { label: "CMS (Medicare) - Subscriber", payer: "CMS", firstName: "Jane", lastName: "Doe", memberId: "CMS12345678", dateOfBirth: "19550505", tradingPartnerServiceId: "CMS" },
+  { label: "UHC - Active Coverage", payer: "UHC", firstName: "Jane", lastName: "Doe", memberId: "UHC123456", dateOfBirth: "19710101", tradingPartnerServiceId: "87726" },
+  { label: "UHC - Inactive Coverage", payer: "UHC", firstName: "Jane", lastName: "Doe", memberId: "UHCINACTIVE", dateOfBirth: "19710101", tradingPartnerServiceId: "87726" },
+];
 
 const COMMON_SERVICE_TYPES = [
   { value: "MH", label: "Mental Health" },
@@ -423,8 +451,8 @@ export default function Home() {
       lastName: "",
       npi: "1999999984",
       organizationName: "ACME Health Services",
-      serviceTypeCodes: ["MH"],
-      tradingPartnerServiceId: "AHS",
+      serviceTypeCodes: ["30"],
+      tradingPartnerServiceId: "60054",
     },
   });
 
@@ -486,6 +514,39 @@ export default function Home() {
                 <CardContent>
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                      <div>
+                        <Label className="text-xs text-muted-foreground mb-1.5 flex items-center gap-1.5">
+                          <FlaskConical className="w-3.5 h-3.5" />
+                          Test Presets
+                        </Label>
+                        <Select
+                          onValueChange={(val) => {
+                            const preset = MOCK_PRESETS[parseInt(val)];
+                            if (preset) {
+                              form.setValue("firstName", preset.firstName);
+                              form.setValue("lastName", preset.lastName);
+                              form.setValue("memberId", preset.memberId);
+                              form.setValue("dateOfBirth", preset.dateOfBirth);
+                              form.setValue("tradingPartnerServiceId", preset.tradingPartnerServiceId);
+                              form.setValue("serviceTypeCodes", ["30"]);
+                            }
+                          }}
+                        >
+                          <SelectTrigger data-testid="select-preset">
+                            <SelectValue placeholder="Load test data..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {MOCK_PRESETS.map((preset, i) => (
+                              <SelectItem key={i} value={String(i)} data-testid={`option-preset-${i}`}>
+                                {preset.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <Separator />
+
                       <FormField
                         control={form.control}
                         name="firstName"

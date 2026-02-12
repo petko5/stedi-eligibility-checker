@@ -10,8 +10,8 @@ export const eligibilityRequestSchema = z.object({
   lastName: z.string().min(1, "Last name is required"),
   npi: z.string().default("1999999984"),
   organizationName: z.string().default("ACME Health Services"),
-  serviceTypeCodes: z.array(z.string()).default(["MH"]),
-  tradingPartnerServiceId: z.string().default("AHS"),
+  serviceTypeCodes: z.array(z.string()).default(["30"]),
+  tradingPartnerServiceId: z.string().default("60054"),
 });
 
 export type EligibilityRequest = z.infer<typeof eligibilityRequestSchema>;

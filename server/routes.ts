@@ -58,7 +58,7 @@ export async function registerRoutes(
       const stediRes = await fetch(STEDI_API_URL, {
         method: "POST",
         headers: {
-          "Authorization": apiKey,
+          "Authorization": apiKey.startsWith("Key ") ? apiKey : `Key ${apiKey}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(stediBody),
